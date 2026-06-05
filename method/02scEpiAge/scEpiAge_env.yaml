@@ -1,0 +1,57 @@
+name: scEpiAge_env
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  # --- Core R Language Environment (Keeping original author's version) ---
+  - r-base=4.1.2
+
+  # --- Core Data Processing Packages ---
+  - r-data.table=1.14.8
+  - r-dplyr=1.1.2
+  - r-glmnet=4.1  # Corresponds to original 4.1_7
+  - r-matrix=1.5  # Corresponds to original 1.5_4
+  - r-foreach=1.5.2
+  - r-iterators=1.0.14
+  - r-survival=3.5
+  - r-tibble=3.2.1
+  - r-tidyselect=1.2.0
+  - r-magrittr=2.0.3
+  - r-purrr=1.0.1
+  - r-rlang=1.1.1
+  - r-vctrs=0.6.2
+  - r-glue=1.6.2
+  - r-stringr  # Common dependency, preventing missing errors
+
+  # --- Command Line Argument Parsing (Crucial for run scripts) ---
+  - r-optparse  # Added this to fix the "package 'optparse' not found" error
+  - r-getopt
+
+  # --- Interaction & Visualization ---
+  - r-gt=0.9.0
+  - r-reactable=0.4.4
+  - r-htmltools=0.5.5
+  - r-htmlwidgets=1.5.4
+  - r-colorspace=2.1_0
+  - r-viridislite=0.4.1
+  - r-scales=1.2.1
+
+  # --- System & Utilities ---
+  - r-curl=4.3.3
+  - r-jsonlite=1.8.5
+  - r-yaml=2.3.7
+  - r-fs=1.6.2
+  - r-base64enc=0.1_3
+  - r-digest=0.6.31
+  - r-cli=3.6.1
+  - r-lifecycle=1.0.3
+  - r-withr=2.5.0
+  
+  # --- V8 Engine (estiMAge likely depends on this) ---
+  - r-v8=4.2.1
+
+  # --- Other Specific Dependencies ---
+  - r-rcpp=1.0.10
+  - r-rcppeigen
+  - make  # Required for compiling R packages if binaries aren't found

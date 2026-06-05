@@ -1,0 +1,7 @@
+sitesUsed	predictedAge
+MethRate_GSM6590469_LIV_Y1.bismark_mm10.cov.gz	703	16
+MethRate_GSM6590470_LIV_Y2.bismark_mm10.cov.gz	706	4
+MethRate_GSM6590471_LIV_M1.bismark_mm10.cov.gz	710	78
+MethRate_GSM6590472_LIV_M2.bismark_mm10.cov.gz	714	79
+MethRate_GSM6590473_LIV_O1.bismark_mm10.cov.gz	719	90
+MethRate_GSM6590474_LIV_O2.bismark_mm10.cov.gz	716	129
