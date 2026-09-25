@@ -1,75 +1,126 @@
-# Quantifying epigenetic age: a systematic benchmark of DNA methylation clocks at single-cell resolution
+# Systematic benchmarking of single-cell DNA methylation clocks
 
 ## Introduction
-Traditional epigenetic clocks perform well on bulk tissues but mask cellular heterogeneity. While single-cell DNA methylation (scDNAm) offers higher resolution, it presents challenges like data sparsity that limit the standard algorithms. To address this, we present a comprehensive benchmark of eight epigenetic clocks. We evaluated these methods across diverse cell types, including somatic, stem, and germline cells, to assess their accuracy, specificity, generalizability and robustness. This repository provides a standardized framework and practical recommendations to help researchers select the optimal DNAm clocks for single-cell aging studies.
+
+Epigenetic clocks based on DNA methylation have received considerable attention in aging research as molecular tools for estimating DNAm age and investigating age-related biological variation. Advances in single-cell DNA methylation sequencing have enabled the characterization of epigenetic aging at cellular resolution, while also introducing substantial analytical challenges, particularly sparse CpG coverage and heterogeneous methylation representation.
+
+To address these challenges, dedicated single-cell DNAm age estimation methods have been developed, including likelihood-based approaches and regression-based frameworks adapted to sparse single-cell methylation data. However, differences in statistical formulation, reference construction, preprocessing strategies, and CpG coverage make direct method selection challenging.
+
+Here, we systematically benchmark three single-cell DNAm clocks across seven mouse single-cell DNA methylation datasets. The benchmark evaluates predictive accuracy in somatic tissues, prediction behavior in tissues with attenuated age-associated methylation signals, cross-system applications in embryonic and germline contexts, and robustness to technical factors including CpG coverage, input representation, stochastic noise, training-data selection, and training-set size.
 
 ## Workflow
+
 <div align="center">
   <img src="Framework.png" width="80%">
 </div>
 
-## Structure
+## Project structure
+
 The project is organized into four main directories: `data`, `preprocessing`, `method`, and `results`.
+
 ```text
 .
 ├── data/                  # Input methylation matrices and raw coverage files
-├── preprocessing/         # Data preprocessing
-├── results/               # Output predictions and performance metrics
-└── method/                # Source code and environments for each algorithm 
+├── preprocessing/         # Data preprocessing scripts
+├── method/                # Source code and environments for each algorithm
+└── results/               # Prediction results and performance metrics
 ```
-Please download the example datasets and reference files from [Google Drive](https://drive.google.com/drive/u/1/folders/1tIE0G3khHHm2Fw4W2udgVrKK3j-Zhe2_) and place them into the `data/` and `method/03estiMAge/` directory.
+
+Example datasets and required reference files can be downloaded from [Google Drive](https://drive.google.com/drive/folders/1tIE0G3khHHm2Fw4W2udgVrKK3j-Zhe2_).
+
+Please place the downloaded files into the corresponding `data/` and `method/03estiMAge/` directories before running the example workflows.
 
 ## Preprocessing
 
-We provide two scripts in the `preprocessing/` directory to convert raw scDNAm data into the required formats.
+Scripts in the `preprocessing/` directory are provided to convert raw single-cell DNAm data into the input formats required by the benchmarked methods.
 
-* **scAge** and **scEpiAge** operate directly on raw coverage files (`.cov.gz`). 
-* `merge_methylation_data.py` 
-This script aggregates individual `.cov.gz` files into a unified matrix. `estiMAge_{dataset}.csv` used as input for **estiMAge**, **ElasticNet**, **Lasso**, **Thompson**, and **Stubbs**. `BayesAge_{dataset}.csv` used as an intermediate file used to generate the final BayesAge input.
+- **scAge** and **scEpiAge** can be applied to single-cell methylation coverage files (`.cov.gz`) using their method-specific preprocessing procedures.
+- **estiMAge** requires a methylation matrix as input. The script `merge_methylation_data.py` aggregates individual `.cov.gz` files into a unified methylation matrix and generates files such as `estiMAge_{dataset}.csv`.
+- `binarize_cov.py` is provided for the optional binarized-input sensitivity analysis.
 
-* `merge_data_addage.py`
-This script takes the `BayesAge_{dataset}.csv` with metadata to add the Age column. `BayesAge_{dataset}.csv` used as the final input for **BayesAge**.
-
-The provided code is used for the example dataset. Please modify the paths and adapt the code accordingly for other scDNAm datasets.
+The provided preprocessing scripts are configured for the example datasets. File paths and dataset-specific parameters should be modified accordingly when applying the workflow to other single-cell DNAm datasets.
 
 ## Installation
-Each method has its own Conda environment file (`.yaml`) to ensure reproducibility and avoid dependency conflicts. You can create a new environment using the following command:
+
+Each method has its own Conda environment file (`.yaml`) to improve reproducibility and avoid dependency conflicts.
+
+For example, the environment for scAge can be created using:
 
 ```bash
 cd method/01scAge
 conda env create -f scAge_env.yaml
 conda activate scAge_env
 ```
-Repeat this process for other methods using their respective `.yaml` files.
+
+Repeat this process for the other methods using the corresponding environment files in their respective directories.
 
 ## Usage
- Each directory contains a `run.sh` script that automates the entire pipeline, including data loading, prediction, and result storage. The following example demonstrates how to run scAge using the example dataset.
+
+Each method directory contains a `run.sh` script for executing the corresponding prediction workflow, including data loading, prediction, and result storage.
+
+For example, scAge can be run using:
 
 ```bash
 conda activate scAge_env
 bash method/01scAge/run.sh
 ```
-Repeat this process for other methods using their respective `.sh` files.
 
-## Datasets summary
-All raw and processed data analyzed in this study are publicly available in the Gene Expression Omnibus ([GEO](https://www.ncbi.nlm.nih.gov/geo/)) and Sequence Read Archive ([SRA](https://www.ncbi.nlm.nih.gov/sra)) repositories.
+Repeat this process for the other methods using their corresponding Conda environments and `run.sh` scripts.
 
-* **GravinaLiver:** [SRA344045](https://www.ncbi.nlm.nih.gov/sra/?term=sra344045) (Pre-processed data available [here](https://github.com/alex-trapp/scAge/tree/main/sc_data_raw))
-* **VaidyaLiver, VaidyaBlood, VaidyaLung:** [GSE213628](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE213628)
-* **HernandoMusc:** [GSE121436](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE121436)
-* **SmallwoodEsc:** [GSE56879](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE56879)
-* **CastilloOocyte** [GSE154370](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE154370)
+## Datasets
 
-## Methods summary
+All single-cell validation datasets analyzed in this study are publicly available through the Gene Expression Omnibus ([GEO](https://www.ncbi.nlm.nih.gov/geo/)) or Sequence Read Archive ([SRA](https://www.ncbi.nlm.nih.gov/sra)).
 
-All benchmark methods analyzed in our study are listed below. We have included links to their original source codes or repositories.
-| Method | Title | Year |
-| :--- | :---  | :--- |
-| **[scAge](https://github.com/alex-trapp/scAge)** | Profiling epigenetic age in single cells | 2021 |
-| **[scEpiAge](https://github.com/EpigenomeClock/scEpiAge)** | scEpiAge: an age predictor highlighting single-cell ageing heterogeneity in mouse blood. | 2024 |
-| **[estiMAge](https://github.com/DivEpigenetics/estiMAge)** | estiMAge: development of a DNA methylation clock to estimate the methylation age of single cells.  | 2025 |
-| **ElasticNet** | Regularization and variable selection via the elastic net. | 2005 |
-| **Lasso** | Regression shrinkage and selection via the lasso.  | 1996 |
-| **[BayesAge](https://github.com/lajoycemboning/BayesAge)** | A maximum likelihood algorithm to predict epigenetic age. | 2024 |
-| **[Thompson](https://qcb.ucla.edu/wp-content/uploads/sites/14/2020/04/PMID-30348905.pdf#:~:text=Using%20DNA%20methylation%20data%20from%20previous%20publications%20with,of%20CpGs%20%28all%20CpGs%20vs%20highly%20conserved%20CpGs%29.)** | A multi-tissue full lifespan epigenetic clock for mice. | 2018 |
-| **[Stubbs](https://github.com/EpigenomeClock/MouseEpigeneticClock)** | Multi-tissue DNA methylation age predictor in mouse. | 2017 |
+### Single-cell validation datasets
+
+- **Gravina:** [SRA344045](https://www.ncbi.nlm.nih.gov/sra/?term=SRA344045)  
+  Single-cell hepatocytes from young and old mice. Preprocessed coverage files used by scAge are also available [here](https://github.com/alex-trapp/scAge/tree/main/sc_data_raw).
+
+- **Bonder:** [GSE225171](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE225171)  
+  Single-cell peripheral blood methylomes spanning multiple chronological ages.
+
+- **Hernando-Herraez:** [GSE121436](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE121436)  
+  Single-cell muscle stem cell methylomes from young and old mice.
+
+- **Smallwood:** [GSE56879](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE56879)  
+  Mouse embryonic stem cells cultured under 2i and Serum conditions.
+
+- **Angermueller:** [GSE68642](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE68642)  
+  An independent mouse embryonic stem cell dataset containing 2i and Serum culture conditions.
+
+- **Castillo-Fernandez:** [GSE154370](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE154370)  
+  Single-cell oocyte DNA methylation data from different maternal age groups.
+
+- **Argelaguet:** [GSE121690](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE121690)  
+  Single-cell DNA methylation data spanning mouse gastrulation stages E4.5–E7.5.
+
+### Bulk reference datasets
+
+The following bulk methylation datasets were additionally used for reference construction, retraining, or training-data sensitivity analyses:
+
+- **[GSE120132](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE120132):** primary tissue-specific and multi-tissue reference dataset used in the benchmark
+- **[GSE269932](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE269932):** alternative liver training dataset
+- **[GSE200527](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE200527):** alternative blood training dataset
+
+## Methods
+
+The three single-cell DNAm age estimation methods evaluated in the benchmark are listed below.
+
+| Method | Publication | Year |
+| :--- | :--- | :---: |
+| **[scAge](https://github.com/alex-trapp/scAge)** | *Profiling epigenetic age in single cells* | 2021 |
+| **[scEpiAge](https://github.com/EpigenomeClock/scEpiAge)** | *scEpiAge: an age predictor highlighting single-cell ageing heterogeneity in mouse blood* | 2024 |
+| **[estiMAge](https://github.com/DivEpigenetics/estiMAge)** | *estiMAge: development of a DNA methylation clock to estimate the methylation age of single cells* | 2025 |
+
+## Benchmark dimensions
+
+The benchmark evaluates the methods from several complementary perspectives:
+
+- **Predictive accuracy:** Pearson correlation and mean absolute error in somatic datasets with chronological-age ground truth.
+- **Prediction stability:** dispersion of predicted DNAm ages assessed using SD and IQR.
+- **Single-cell CpG coverage:** association between method-specific per-cell CpG coverage and prediction performance.
+- **Cross-system applications:** application of somatic-tissue-trained clocks to ESCs, oocytes, and early embryonic development.
+- **Input representation:** comparison of original and binarized single-cell methylation inputs.
+- **Training-data selection:** comparison of alternative single-tissue and combined training datasets.
+- **Technical robustness:** sensitivity to stochastic methylation perturbation and reduced training-set size.
+- **Computational performance:** runtime and peak memory usage under standardized execution settings.

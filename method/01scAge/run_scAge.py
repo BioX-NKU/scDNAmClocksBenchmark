@@ -32,7 +32,7 @@ def parse_args():
     
     # Optional arguments
     parser.add_argument('--meta', default=None, help='(Optional) Path to metadata CSV to join with results')
-    parser.add_argument('--cores', type=int, default=64, help='Number of CPU cores')
+    parser.add_argument('--cores', type=int, default=1, help='Number of CPU cores (default: 1)')
     
     # scAge specific parameters
     parser.add_argument('--selection_mode', default='percentile')

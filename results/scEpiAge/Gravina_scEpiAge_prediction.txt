@@ -1,0 +1,20 @@
+sitesUsed	predictedAge
+MethRate_SRR3136628_bismark_bt2.deduplicated.bismark.cov.gz	111	121
+MethRate_SRR3136630_bismark_bt2.deduplicated.bismark.cov.gz	93	129
+MethRate_SRR3136631_bismark_bt2.deduplicated.bismark.cov.gz	65	76
+MethRate_SRR3136635_bismark_bt2.deduplicated.bismark.cov.gz	44	110
+MethRate_SRR3136646_bismark_bt2.deduplicated.bismark.cov.gz	85	114
+MethRate_SRR3136647_bismark_bt2.deduplicated.bismark.cov.gz	72	129
+MethRate_SRR3136651_bismark_bt2.deduplicated.bismark.cov.gz	116	129
+MethRate_SRR3136652_bismark_bt2.deduplicated.bismark.cov.gz	36	129
+MethRate_SRR3136653_bismark_bt2.deduplicated.bismark.cov.gz	128	129
+MethRate_SRR3136654_bismark_bt2.deduplicated.bismark.cov.gz	60	43
+MethRate_SRR3136655_bismark_bt2.deduplicated.bismark.cov.gz	76	29
+MethRate_SRR3136656_bismark_bt2.deduplicated.bismark.cov.gz	32	8
+MethRate_SRR3136657_bismark_bt2.deduplicated.bismark.cov.gz	30	17
+MethRate_SRR3136658_bismark_bt2.deduplicated.bismark.cov.gz	67	4
+MethRate_SRR3136659_bismark_bt2.deduplicated.bismark.cov.gz	39	29
+MethRate_SRR3136660_bismark_bt2.deduplicated.bismark.cov.gz	85	2
+MethRate_SRR3136661_bismark_bt2.deduplicated.bismark.cov.gz	32	11
+MethRate_SRR3136662_bismark_bt2.deduplicated.bismark.cov.gz	12	129
+MethRate_SRR3136663_bismark_bt2.deduplicated.bismark.cov.gz	73	24

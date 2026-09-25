@@ -1,3 +1,7 @@
+# Based on the original scEpiAge prediction functions.
+# Minor input-format handling was added to support chromosome labels
+# with an optional "chr" prefix.
+
 ##Functions needed for the prediction of epigenetic age
 
 #### Read COV files
@@ -42,7 +46,6 @@ readCovFiles <- function(inputFolder, backupInformation, sampleSelection=NULL){
     partsName = strsplit(f,"/")[[1]]
     colnames(scInfo) <- c("ID",paste("MethRate_", partsName[length(partsName)],sep = ""))
 
-    #合并数据，合并时以ID为列
     if(is.null(scMeth)){
       scMeth = scInfo
     } else {
@@ -64,8 +67,8 @@ readCovFiles <- function(inputFolder, backupInformation, sampleSelection=NULL){
     scMeth = rbind(scMeth,extraMatDat)
   }
 
-  rownames(scMeth) = scMeth$ID #设定行名
-  scMeth = scMeth[,-which(colnames(scMeth)=="ID")] #去掉ID列
+  rownames(scMeth) = scMeth$ID 
+  scMeth = scMeth[,-which(colnames(scMeth)=="ID")] 
   scMethMat = as.matrix(scMeth)
   rm(scMeth)
   return(scMethMat)
@@ -262,7 +265,7 @@ predictAges <- function(scMethMat, backupInformation, expectedMethMat){
 
     predictionMatrix[sc,1] <- length(relMeth) 
     ageProbability = colSums(log(1-abs(expectedMethMat_sel_t - methData_validation_sel_t)))
-    plot(ageProbability)
+    # plot(ageProbability)
     predictionMatrix[sc,2] = floor(median(as.numeric(names(ageProbability)[which(ageProbability == max(ageProbability))])))
     rm(methData_validation_sel_t,expectedMethMat_sel_t) 
 
